@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20"
+      xmlns:fx="http://javafx.com/fxml"
+      style="-fx-background-color: #f5f5f5;">
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="Checkout"
+           style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #F57224;"/>
+    <Label text="Review your order and complete your purchase."
+           style="-fx-font-size: 14; -fx-text-fill: #555;"/>
+</VBox>
