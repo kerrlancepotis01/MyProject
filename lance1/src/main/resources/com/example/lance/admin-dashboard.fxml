@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.lance.AdminDashboardController"
+            style="-fx-background-color: linear-gradient(160deg, #0d0e3a 0%, #121358 40%, #232F72 70%, #2F578A 100%);">
+
+    <!-- TOP NAVBAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-background-color: linear-gradient(to right, #36ADA3 0%, #2F578A 25%, #232F72 50%, #1e2352 75%, #1a1e4a);
+                     -fx-padding: 14 24 14 24;
+                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 16, 0, 0, 6);">
+            <ImageView fitWidth="60" fitHeight="60" preserveRatio="true">
+                <image><Image url="@logo.png"/></image>
+            </ImageView>
+            <Region prefWidth="20"/>
+            <Label fx:id="roleLabel" text="Admin Dashboard"
+                   style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;
+                          -fx-background-color: #2F578A; -fx-background-radius: 6;
+                          -fx-padding: 5 14 5 14;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel"
+                   style="-fx-text-fill: #36ADA3; -fx-font-size: 14; -fx-font-weight: bold;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #2F578A; -fx-text-fill: #c8d6e5;
+                           -fx-font-size: 13; -fx-font-weight: bold;
+                           -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 7 18 7 18;"/>
+        </HBox>
+    </top>
+
+    <!-- CONTENT -->
+    <center>
+        <VBox spacing="20" style="-fx-background-color: transparent;">
+            <padding>
+                <Insets top="22" right="32" bottom="22" left="32"/>
+            </padding>
+
+            <!-- Products Section -->
+            <Label text="Product Management"
+                   style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #36ADA3;"/>
+
+            <!-- Product form row 1 -->
+            <HBox spacing="10" alignment="CENTER_LEFT"
+                  style="-fx-background-color: #1a1e4a; -fx-padding: 16 18 16 18;
+                         -fx-background-radius: 10; -fx-border-radius: 10;
+                         -fx-border-color: #2F578A; -fx-border-width: 1;
+                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 8, 0, 0, 2);">
+                <Label text="Click a row to edit"
+                       style="-fx-text-fill: #5a6e8a; -fx-font-size: 11; -fx-font-style: italic; -fx-padding: 0 8 0 0;"/>
+                <TextField fx:id="productNameField" promptText="Name"
+                           style="-fx-pref-height: 36; -fx-pref-width: 150; -fx-font-size: 12;
+                                  -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #2F578A;
+                                  -fx-background-color: #1e2352; -fx-text-fill: white;
+                                  -fx-padding: 0 12 0 12;"/>
+                <TextField fx:id="productDescField" promptText="Description"
+                           style="-fx-pref-height: 36; -fx-pref-width: 180; -fx-font-size: 12;
+                                  -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #2F578A;
+                                  -fx-background-color: #1e2352; -fx-text-fill: white;
+                                  -fx-padding: 0 12 0 12;"/>
+                <TextField fx:id="productPriceField" promptText="Price"
+                           style="-fx-pref-height: 36; -fx-pref-width: 80; -fx-font-size: 12;
+                                  -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #2F578A;
+                                  -fx-background-color: #1e2352; -fx-text-fill: white;
+                                  -fx-padding: 0 12 0 12;"/>
+                <TextField fx:id="productStockField" promptText="Stock"
+                           style="-fx-pref-height: 36; -fx-pref-width: 60; -fx-font-size: 12;
+                                  -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #2F578A;
+                                  -fx-background-color: #1e2352; -fx-text-fill: white;
+                                  -fx-padding: 0 12 0 12;"/>
+                <TextField fx:id="productCategoryField" promptText="Category"
+                           style="-fx-pref-height: 36; -fx-pref-width: 110; -fx-font-size: 12;
+                                  -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #2F578A;
+                                  -fx-background-color: #1e2352; -fx-text-fill: white;
+                                  -fx-padding: 0 12 0 12;"/>
+            </HBox>
+
+            <!-- Product form row 2 -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="productImagePathField" promptText="Image Path (e.g. C:/photos/item.jpg or URL)"
+                           style="-fx-pref-height: 36; -fx-pref-width: 500; -fx-font-size: 12;
+                                  -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #2F578A;
+                                  -fx-background-color: #1e2352; -fx-text-fill: white;
+                                  -fx-padding: 0 12 0 12;"/>
+                <Button text="Browse..." onAction="#handleBrowseImage"
+                        style="-fx-background-color: linear-gradient(to right, #2F578A, #3d79a3); -fx-text-fill: white;
+                               -fx-font-size: 12; -fx-font-weight: bold;
+                               -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 14 8 14;"/>
+                <Button text="Add" onAction="#handleAddProduct"
+                        style="-fx-background-color: linear-gradient(to right, #36ADA3, #2d968d); -fx-text-fill: white;
+                               -fx-font-size: 12; -fx-font-weight: bold;
+                               -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 14 8 14;"/>
+                <Button text="Update" onAction="#handleUpdateProduct"
+                        style="-fx-background-color: linear-gradient(to right, #2F578A, #3d79a3); -fx-text-fill: white;
+                               -fx-font-size: 12; -fx-font-weight: bold;
+                               -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 14 8 14;"/>
+                <Button text="Delete" onAction="#handleDeleteProduct"
+                        style="-fx-background-color: linear-gradient(to right, #c0392b, #e74c3c); -fx-text-fill: white;
+                               -fx-font-size: 12; -fx-font-weight: bold;
+                               -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 14 8 14;"/>
+                <Button text="Clear" onAction="#handleClearProductForm"
+                        style="-fx-background-color: linear-gradient(to right, #3a4060, #4a5080); -fx-text-fill: #c8d6e5;
+                               -fx-font-size: 12; -fx-font-weight: bold;
+                               -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 14 8 14;"/>
+            </HBox>
+
+            <!-- Product table -->
+            <TableView fx:id="productTable" prefHeight="450"
+                       style="-fx-background-color: #1a1e4a; -fx-border-color: #2F578A;
+                              -fx-background-radius: 8; -fx-border-radius: 8;
+                              -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 3);">
+                <columns>
+                    <TableColumn fx:id="prodIdCol" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="prodNameCol" text="Name" prefWidth="160"/>
+                    <TableColumn fx:id="prodDescCol" text="Description" prefWidth="220"/>
+                    <TableColumn fx:id="prodPriceCol" text="Price" prefWidth="80"/>
+                    <TableColumn fx:id="prodStockCol" text="Stock" prefWidth="60"/>
+                    <TableColumn fx:id="prodCategoryCol" text="Category" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <!-- Status label -->
+            <Label fx:id="statusLabel"
+                   style="-fx-font-size: 12; -fx-text-fill: #5a6e8a; -fx-padding: 4 0;"/>
+        </VBox>
+    </center>
+</BorderPane>

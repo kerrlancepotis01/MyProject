@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.lance.AccountController"
+            style="-fx-background-color: linear-gradient(160deg, #0d0e3a 0%, #121358 40%, #232F72 70%, #2F578A 100%);">
+
+    <!-- TOP NAVBAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-background-color: linear-gradient(to right, #36ADA3 0%, #2F578A 25%, #232F72 50%, #1e2352 75%, #1a1e4a);
+                     -fx-padding: 14 24 14 24;
+                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 16, 0, 0, 6);">
+            <ImageView fitWidth="60" fitHeight="60" preserveRatio="true">
+                <image><Image url="@logo.png"/></image>
+            </ImageView>
+            <Region prefWidth="20"/>
+            <Label text="My Account"
+                   style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;
+                          -fx-background-color: #2F578A; -fx-background-radius: 6;
+                          -fx-padding: 5 14 5 14;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Shop" onAction="#goToDashboard"
+                    style="-fx-background-color: #2F578A; -fx-text-fill: #c8d6e5;
+                           -fx-font-size: 13; -fx-font-weight: bold;
+                           -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 7 18 7 18;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white;
+                           -fx-font-size: 13; -fx-font-weight: bold;
+                           -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 7 18 7 18;"/>
+        </HBox>
+    </top>
+
+    <!-- CONTENT -->
+    <center>
+        <VBox spacing="20" style="-fx-background-color: transparent;">
+            <padding>
+                <Insets top="22" right="32" bottom="22" left="32"/>
+            </padding>
+
+            <!-- Account Info Section -->
+            <Label text="Account Information"
+                   style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #36ADA3;"/>
+
+            <!-- Profile card -->
+            <VBox spacing="18"
+                  style="-fx-background-color: #1a1e4a; -fx-padding: 28 32 28 32;
+                         -fx-background-radius: 12; -fx-border-radius: 12;
+                         -fx-border-color: #2F578A; -fx-border-width: 1;
+                         -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 12, 0, 0, 3);">
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <StackPane prefWidth="70" prefHeight="70"
+                               style="-fx-background-color: linear-gradient(to right, #36ADA3, #2F578A); -fx-background-radius: 35;">
+                        <Label fx:id="avatarLabel" text="A"
+                               style="-fx-text-fill: white; -fx-font-size: 28; -fx-font-weight: bold;"/>
+                    </StackPane>
+                    <VBox spacing="4">
+                        <Label fx:id="usernameLabel" text="Username"
+                               style="-fx-text-fill: #36ADA3; -fx-font-size: 20; -fx-font-weight: bold;"/>
+                        <Label fx:id="roleDisplayLabel" text="Customer"
+                               style="-fx-text-fill: #5a6e8a; -fx-font-size: 13;"/>
+                    </VBox>
+                </HBox>
+
+                <Region prefHeight="1" style="-fx-background-color: #2F578A; -fx-max-width: infinity;"/>
+
+                <!-- Email -->
+                <VBox spacing="4">
+                    <Label text="Email"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #36ADA3;"/>
+                    <TextField fx:id="emailField"
+                               promptText="Enter your email"
+                               style="-fx-pref-height: 40; -fx-font-size: 13;
+                                      -fx-background-radius: 10; -fx-border-radius: 10;
+                                      -fx-border-color: #2F578A; -fx-border-width: 1.5;
+                                      -fx-background-color: #1e2352; -fx-text-fill: white;
+                                      -fx-padding: 0 14 0 14;"/>
+                </VBox>
+
+                <!-- Phone -->
+                <VBox spacing="4">
+                    <Label text="Phone Number"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #36ADA3;"/>
+                    <TextField fx:id="phoneField"
+                               promptText="Enter your phone number"
+                               style="-fx-pref-height: 40; -fx-font-size: 13;
+                                      -fx-background-radius: 10; -fx-border-radius: 10;
+                                      -fx-border-color: #2F578A; -fx-border-width: 1.5;
+                                      -fx-background-color: #1e2352; -fx-text-fill: white;
+                                      -fx-padding: 0 14 0 14;"/>
+                </VBox>
+
+                <!-- Address -->
+                <VBox spacing="4">
+                    <Label text="Delivery Address"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #36ADA3;"/>
+                    <TextField fx:id="addressField"
+                               promptText="Enter your delivery address"
+                               style="-fx-pref-height: 40; -fx-font-size: 13;
+                                      -fx-background-radius: 10; -fx-border-radius: 10;
+                                      -fx-border-color: #2F578A; -fx-border-width: 1.5;
+                                      -fx-background-color: #1e2352; -fx-text-fill: white;
+                                      -fx-padding: 0 14 0 14;"/>
+                </VBox>
+
+                <!-- Customer Type -->
+                <VBox spacing="4">
+                    <Label text="Customer Type"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #36ADA3;"/>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <ChoiceBox fx:id="customerTypeChoice"
+                                   style="-fx-background-color: #1e2352; -fx-border-color: #2F578A;
+                                          -fx-border-width: 1.5; -fx-background-radius: 10;
+                                          -fx-border-radius: 10; -fx-padding: 0 10 0 10;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- ID Number (hidden for Regular) -->
+                <VBox fx:id="idNumberBox" spacing="4" visible="false" managed="false">
+                    <Label fx:id="idNumberLabel" text="Student ID Number"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #36ADA3;"/>
+                    <TextField fx:id="customerIdField"
+                               promptText="Enter your ID number"
+                               style="-fx-pref-height: 40; -fx-font-size: 13;
+                                      -fx-background-radius: 10; -fx-border-radius: 10;
+                                      -fx-border-color: #2F578A; -fx-border-width: 1.5;
+                                      -fx-background-color: #1e2352; -fx-text-fill: white;
+                                      -fx-padding: 0 14 0 14;"/>
+                </VBox>
+
+                <!-- Discount Info -->
+                <VBox spacing="4"
+                      style="-fx-background-color: #162a3a; -fx-padding: 14 18 14 18;
+                             -fx-background-radius: 10; -fx-border-radius: 10;
+                             -fx-border-color: #36ADA3; -fx-border-width: 1;">
+                    <Label fx:id="discountInfoLabel" text="No discount"
+                           style="-fx-text-fill: #5a6e8a; -fx-font-size: 13; -fx-font-weight: bold;"/>
+                    <Label fx:id="discountDetailLabel" text=""
+                           style="-fx-text-fill: #36ADA3; -fx-font-size: 12;"/>
+                </VBox>
+
+                <!-- Status -->
+                <Label fx:id="statusLabel"
+                       style="-fx-font-size: 12; -fx-text-fill: #36ADA3; -fx-padding: 0 0 0 0;"
+                       visible="false" managed="false"/>
+
+                <!-- Buttons -->
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Button text="Save Changes" onAction="#handleSave"
+                            style="-fx-background-color: linear-gradient(to right, #36ADA3, #2d968d); -fx-text-fill: white;
+                                   -fx-font-size: 14; -fx-font-weight: bold;
+                                   -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 10 28 10 28;
+                                   -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.4), 14, 0, 0, 4);"/>
+                    <Button text="Cancel" onAction="#handleCancel"
+                            style="-fx-background-color: linear-gradient(to right, #3a4060, #4a5080); -fx-text-fill: #c8d6e5;
+                                   -fx-font-size: 14; -fx-font-weight: bold;
+                                   -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 10 28 10 28;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

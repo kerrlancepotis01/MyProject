@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane style="-fx-background-color: #1a1e4a;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.lance.LoginController">
+
+    <!-- LEFT: Branding Panel -->
+    <left>
+        <VBox alignment="CENTER" prefHeight="526.0" spacing="20" style="-fx-background-color: linear-gradient(to right, #36ADA3 0%, #2F578A 25%, #232F72 50%, #1e2352 75%, #1a1e4a); -fx-padding: 60;">
+            <prefWidth>474.0</prefWidth>
+            <ImageView fitHeight="320.0" fitWidth="300.0" preserveRatio="true">
+                <image>
+                    <Image url="@logo.png" />
+                </image>
+            </ImageView>
+            <Label style="-fx-font-size: 14; -fx-text-fill: #c8d6e5;" text="Powering Every Performance." />
+        </VBox>
+    </left>
+
+    <!-- RIGHT: Login Form -->
+    <center>
+        <VBox alignment="CENTER" spacing="18" style="-fx-background-color: linear-gradient(to right, #1a1e4a, #1e2352 60%, #232F72); -fx-padding: 50;">
+            <VBox alignment="CENTER" spacing="8">
+                <Label style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: white;" text="Welcome Back" />
+                <Label style="-fx-font-size: 14; -fx-text-fill: #5a6e8a;" text="Sign in to continue" />
+            </VBox>
+
+            <Region prefHeight="20" />
+
+            <!-- Username -->
+            <VBox spacing="6">
+                <Label style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #36ADA3;" text="Username" />
+                <TextField fx:id="usernameField" onAction="#handleLogin" promptText="Enter your username" style="-fx-pref-height: 42; -fx-font-size: 13;                                   -fx-background-radius: 10; -fx-border-radius: 10;                                   -fx-border-color: #2F578A; -fx-border-width: 1.5;                                   -fx-background-color: #1a1e4a; -fx-text-fill: white;                                   -fx-padding: 0 14 0 14;" />
+            </VBox>
+
+            <!-- Password -->
+            <VBox spacing="6">
+                <Label style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #36ADA3;" text="Password" />
+                <HBox alignment="CENTER_LEFT" spacing="0">
+                    <PasswordField fx:id="passwordField" onAction="#handleLogin" promptText="Enter your password" style="-fx-pref-height: 42; -fx-font-size: 13;                                          -fx-background-radius: 10 0 0 10; -fx-border-radius: 10 0 0 10;                                          -fx-border-color: #2F578A; -fx-border-width: 1.5;                                          -fx-background-color: #1a1e4a; -fx-text-fill: white;                                          -fx-padding: 0 14 0 14;" HBox.hgrow="ALWAYS" />
+                    <TextField fx:id="showPasswordField" managed="false" onAction="#handleLogin" promptText="Enter your password" style="-fx-pref-height: 42; -fx-font-size: 13;                                       -fx-background-radius: 10 0 0 10; -fx-border-radius: 10 0 0 10;                                       -fx-border-color: #2F578A; -fx-border-width: 1.5;                                       -fx-background-color: #1a1e4a; -fx-text-fill: white;                                       -fx-padding: 0 14 0 14;" visible="false" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="togglePasswordBtn" onAction="#togglePasswordVisibility" style="-fx-background-color: #2F578A; -fx-text-fill: white;                                    -fx-font-size: 12; -fx-font-weight: bold;                                    -fx-background-radius: 0 10 10 0; -fx-border-radius: 0 10 10 0;                                    -fx-border-color: #2F578A; -fx-border-width: 1.5;                                    -fx-pref-height: 42; -fx-pref-width: 60;                                    -fx-cursor: hand;" text="Show" />
+                </HBox>
+            </VBox>
+
+            <!-- Error label -->
+            <Label fx:id="errorLabel" managed="false" style="-fx-text-fill: #e74c3c; -fx-font-size: 12; -fx-font-weight: bold;" visible="false" />
+
+            <!-- Login button -->
+            <Button onAction="#handleLogin" style="-fx-background-color: linear-gradient(to right, #36ADA3, #2F578A);                            -fx-text-fill: white;                            -fx-font-size: 15; -fx-font-weight: bold;                            -fx-pref-height: 46; -fx-pref-width: 320;                            -fx-background-radius: 10; -fx-cursor: hand;                            -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.45), 18, 0, 0, 5);" text="Sign In" />
+
+            <Region prefHeight="10" />
+
+            <!-- Register link -->
+            <HBox alignment="CENTER" spacing="4">
+                <Label style="-fx-font-size: 13; -fx-text-fill: #5a6e8a;" text="Don't have an account?" />
+                <Hyperlink onAction="#goToRegister" style="-fx-font-size: 13; -fx-text-fill: #36ADA3; -fx-font-weight: bold;" text="Create one" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

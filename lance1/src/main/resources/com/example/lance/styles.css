@@ -1,0 +1,349 @@
+/* ===== Lance App - Dark Ocean Theme ===== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-base: #121358;
+}
+
+/* ---------- Text Fields ---------- */
+.text-field, .password-field {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #2F578A;
+    -fx-border-width: 1.5;
+    -fx-pref-height: 42;
+    -fx-font-size: 13;
+    -fx-background-color: #1a1e4a;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #5a6e8a;
+    -fx-padding: 0 14 0 14;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #36ADA3;
+    -fx-border-width: 2;
+    -fx-background-color: #1e2352;
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.35), 12, 0, 0, 2);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-padding: 10 22 10 22;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 6, 0, 0, 2);
+}
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #36ADA3, #2F578A);
+    -fx-text-fill: white;
+}
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #45C4B8, #3d79a3);
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.5), 16, 0, 0, 4);
+}
+
+.btn-success {
+    -fx-background-color: linear-gradient(to right, #36ADA3, #2d968d);
+    -fx-text-fill: white;
+}
+.btn-success:hover {
+    -fx-background-color: linear-gradient(to right, #45C4B8, #36ADA3);
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.5), 16, 0, 0, 4);
+}
+
+.btn-info {
+    -fx-background-color: linear-gradient(to right, #2F578A, #3d79a3);
+    -fx-text-fill: white;
+}
+.btn-info:hover {
+    -fx-background-color: linear-gradient(to right, #3d79a3, #4a8ab5);
+    -fx-effect: dropshadow(three-pass-box, rgba(47,87,138,0.5), 16, 0, 0, 4);
+}
+
+.btn-danger {
+    -fx-background-color: linear-gradient(to right, #c0392b, #e74c3c);
+    -fx-text-fill: white;
+}
+.btn-danger:hover {
+    -fx-background-color: linear-gradient(to right, #e74c3c, #ff6b5a);
+    -fx-effect: dropshadow(three-pass-box, rgba(231,76,60,0.5), 16, 0, 0, 4);
+}
+
+.btn-secondary {
+    -fx-background-color: linear-gradient(to right, #3a4060, #4a5080);
+    -fx-text-fill: #c8d6e5;
+}
+.btn-secondary:hover {
+    -fx-background-color: linear-gradient(to right, #4a5080, #5a6090);
+    -fx-effect: dropshadow(three-pass-box, rgba(74,80,128,0.4), 14, 0, 0, 3);
+}
+
+.btn-white {
+    -fx-background-color: #36ADA3;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.btn-white:hover {
+    -fx-background-color: #45C4B8;
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.5), 12, 0, 0, 3);
+}
+
+/* ---------- Table ---------- */
+.table-view {
+    -fx-background-color: #1a1e4a;
+    -fx-border-color: #2F578A;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 3);
+}
+
+.table-view .column-header {
+    -fx-background-color: #232F72;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #36ADA3;
+    -fx-font-weight: bold;
+    -fx-font-size: 12;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #2F578A;
+}
+
+.table-view .table-row-cell:selected .text {
+    -fx-fill: #36ADA3;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #1e2352;
+}
+
+.table-view .table-row-cell:even {
+    -fx-background-color: #1a1e4a;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #252a5e;
+}
+
+.table-view .table-row-cell:hover .text {
+    -fx-fill: #36ADA3;
+}
+
+.table-view .text {
+    -fx-fill: #c8d6e5;
+}
+
+/* ---------- Scrollbar ---------- */
+.scroll-bar {
+    -fx-background-color: #1a1e4a;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #2F578A;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #36ADA3;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    -fx-background-color: linear-gradient(to right, #121358, #232F72);
+    -fx-padding: 14 24 14 24;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 14, 0, 0, 5);
+}
+
+.navbar .label {
+    -fx-text-fill: white;
+}
+
+/* ---------- Status Label ---------- */
+.status-label {
+    -fx-font-size: 12;
+    -fx-text-fill: #5a6e8a;
+    -fx-padding: 6 0;
+}
+
+/* ---------- Headings ---------- */
+.heading-primary {
+    -fx-font-size: 34;
+    -fx-font-weight: bold;
+    -fx-text-fill: #36ADA3;
+}
+
+.heading-secondary {
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+    -fx-text-fill: #36ADA3;
+}
+
+.text-muted {
+    -fx-text-fill: #5a6e8a;
+    -fx-font-size: 14;
+}
+
+.text-error {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+}
+
+.text-success {
+    -fx-text-fill: #36ADA3;
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Hyperlink ---------- */
+.hyperlink {
+    -fx-text-fill: #36ADA3;
+    -fx-font-weight: bold;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: #45C4B8;
+}
+
+/* ---------- Branding Panel ---------- */
+.branding-panel {
+    -fx-background-color: linear-gradient(160deg, #121358, #232F72, #2F578A);
+    -fx-alignment: CENTER;
+}
+
+.branding-panel .label {
+    -fx-text-fill: white;
+}
+
+/* ---------- Auth Form Panel ---------- */
+.auth-form-panel {
+    -fx-background-color: #1a1e4a;
+    -fx-alignment: CENTER;
+    -fx-padding: 44 52 44 52;
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip {
+    -fx-background-color: #232F72;
+    -fx-text-fill: #36ADA3;
+    -fx-background-radius: 6;
+    -fx-font-size: 12;
+}
+
+/* ---------- Dialog / Popup ---------- */
+.dialog-pane {
+    -fx-background-color: #1a1e4a;
+}
+
+.dialog-pane .content {
+    -fx-text-fill: #c8d6e5;
+}
+
+/* ========== FUTURISTIC ANIMATIONS ========== */
+
+/* ---------- Glow Pulse on Focus ---------- */
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #36ADA3;
+    -fx-border-width: 2;
+    -fx-background-color: #1e2352;
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.6), 20, 0, 0, 2);
+}
+
+/* ---------- Button Hover Glow ---------- */
+.btn:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.6), 20, 0, 0, 4);
+}
+
+.btn:pressed {
+    -fx-scale-x: 0.96;
+    -fx-scale-y: 0.96;
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.8), 24, 0, 0, 2);
+}
+
+/* ---------- Product Card Hover ---------- */
+.product-card {
+    -fx-background-color: #1a1e4a;
+    -fx-background-radius: 12;
+    -fx-border-color: #2F578A;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 8, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-transition: -fx-effect 0.3s ease, -fx-border-color 0.3s ease;
+}
+
+.product-card:hover {
+    -fx-border-color: #36ADA3;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.5), 22, 0, 0, 4);
+}
+
+/* ---------- Teal Scan Line Effect (Login Branding) ---------- */
+.branding-panel {
+    -fx-background-color: linear-gradient(160deg, #0d0e3a 0%, #121358 40%, #232F72 70%, #2F578A 100%);
+}
+
+/* ---------- Pulse Animation Class ---------- */
+.pulse-dot {
+    -fx-background-color: #36ADA3;
+    -fx-background-radius: 5;
+}
+
+/* ---------- Fade-in Slide-up for page content ---------- */
+.fade-in-up {
+    -fx-opacity: 1;
+}
+
+/* ---------- Navbar Glow on Hover ---------- */
+.navbar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #c8d6e5;
+    -fx-font-size: 13;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+    -fx-transition: -fx-background-color 0.3s ease, -fx-effect 0.3s ease;
+}
+
+.navbar-btn:hover {
+    -fx-background-color: rgba(54,173,163,0.15);
+    -fx-text-fill: #36ADA3;
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.3), 12, 0, 0, 2);
+}
+
+/* ---------- Order Card Glow ---------- */
+.order-card {
+    -fx-background-color: #1a1e4a;
+    -fx-background-radius: 12;
+    -fx-border-color: #2F578A;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-transition: -fx-border-color 0.3s ease, -fx-effect 0.3s ease;
+}
+
+.order-card:hover {
+    -fx-border-color: #36ADA3;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.4), 18, 0, 0, 3);
+}
+
+/* ---------- Glowing Separator Line ---------- */
+.glow-separator {
+    -fx-background-color: linear-gradient(to right, transparent, #36ADA3, transparent);
+    -fx-pref-height: 1;
+    -fx-max-width: Infinity;
+}
+
+/* ---------- Status Label Pulse ---------- */
+.status-label-active {
+    -fx-text-fill: #36ADA3;
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(54,173,163,0.4), 8, 0, 0, 1);
+}

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.FlowPane?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.lance.OrdersController"
+            style="-fx-background-color: linear-gradient(160deg, #0d0e3a 0%, #121358 40%, #232F72 70%, #2F578A 100%);">
+
+    <!-- TOP NAVBAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-background-color: linear-gradient(to right, #36ADA3 0%, #2F578A 25%, #232F72 50%, #1e2352 75%, #1a1e4a);
+                     -fx-padding: 14 24 14 24;
+                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 16, 0, 0, 6);">
+            <ImageView fitWidth="60" fitHeight="60" preserveRatio="true">
+                <image><Image url="@logo.png"/></image>
+            </ImageView>
+            <Region prefWidth="20"/>
+            <Label text="Ordered Items"
+                   style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;
+                          -fx-background-color: #2F578A; -fx-background-radius: 6;
+                          -fx-padding: 5 14 5 14;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Shop" onAction="#goBack"
+                    style="-fx-background-color: #36ADA3; -fx-text-fill: white;
+                           -fx-font-size: 13; -fx-font-weight: bold;
+                           -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 7 18 7 18;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white;
+                           -fx-font-size: 13; -fx-font-weight: bold;
+                           -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 7 18 7 18;"/>
+        </HBox>
+    </top>
+
+    <!-- CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: linear-gradient(160deg, #0d0e3a 0%, #121358 40%, #232F72 70%, #2F578A 100%); -fx-background-color: linear-gradient(160deg, #0d0e3a 0%, #121358 40%, #232F72 70%, #2F578A 100%); -fx-border-color: transparent;">
+            <content>
+                <VBox spacing="14" style="-fx-background-color: transparent;">
+                    <padding>
+                        <Insets top="14" right="24" bottom="20" left="24"/>
+                    </padding>
+
+                    <!-- Empty state -->
+                    <Label fx:id="emptyLabel" text="No orders yet."
+                           style="-fx-font-size: 16; -fx-text-fill: #5a6e8a; -fx-padding: 20 0;"
+                           visible="false" managed="false"/>
+
+                    <!-- Order cards -->
+                    <FlowPane fx:id="orderFlowPane" hgap="14" vgap="14"
+                              style="-fx-background-color: transparent;"/>
+
+                    <Label fx:id="statusLabel"
+                           style="-fx-font-size: 12; -fx-text-fill: #5a6e8a; -fx-padding: 4 0;"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
